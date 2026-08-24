@@ -1,0 +1,47 @@
+{
+  "name": "rosy-beaver",
+  "version": "0.1.0",
+  "private": true,
+  "description": "POC: multi-source spec generator (ADO + GitHub + Confluence + Drive + diagrams)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "imports": {
+    "#sources/*": "./src/sources/*.ts",
+    "#pipeline/*": "./src/pipeline/*.ts",
+    "#output/*": "./src/output/*.ts",
+    "#lib/*": "./src/lib/*.ts"
+  },
+  "//": "package.json 'imports' points at .ts for tsx runtime; tsconfig 'paths' handles TS typecheck against .ts sources. Both keep the #-alias contract at consumption sites unchanged.",
+  "scripts": {
+    "spec": "tsx --env-file=.env scripts/generate-spec.ts",
+    "seed-ado": "tsx --env-file=.env scripts/seed-ado.ts",
+    "debug-drive": "tsx --env-file=.env scripts/debug-drive.ts",
+    "doctor": "tsx --env-file=.env scripts/doctor.ts",
+    "build-teams-app": "tsx --env-file=.env scripts/build-teams-app.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.ts\" \"scripts/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"scripts/**/*.ts\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@azure/identity": "^4.13.2",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "googleapis": "^144.0.0",
+    "isomorphic-fetch": "^3.0.0",
+    "pdf-parse": "^2.4.5",
+    "pdfjs-dist": "^6.2.108",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "@vitest/coverage-v8": "^4.1.10",
+    "prettier": "^3.9.6",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  }
+}

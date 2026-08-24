@@ -1,0 +1,32 @@
+# Default ignored files
+/shelf/
+/.idea
+# Ignored default folder with query files
+/queries/
+# Datasource local storage ignored files
+/dataSources/
+/dataSources.local.xml
+# Editor-based HTTP Client requests
+/httpRequests/
+
+/env/
+/.env
+
+/credentials/
+/credentials
+
+# Node
+node_modules/
+
+# Generated output (specs, usage log)
+/out/
+
+# Generated Teams app package (regenerate with `npm run build-teams-app`)
+/teams-app/manifest.json
+/teams-app/*.zip
+
+# Claude Code user-local settings (settings.json is shared, settings.local.json is per-user)
+.claude/settings.local.json
+
+# macOS
+.DS_Store
